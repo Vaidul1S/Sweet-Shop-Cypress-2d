@@ -1,13 +1,13 @@
 describe('Login', () => {
 
   it('1. Visit Sweet Shop', () => {
-    cy.visit('https://sweetshop.netlify.app/')
+    cy.visit('https://sweetshop.netlify.app/');
     cy.get('.nav-link').contains('Login').click();
     cy.url().should('eq', 'https://sweetshop.netlify.app/login');
   });
 
   beforeEach(() => {
-    cy.visit('https://sweetshop.netlify.app/login')
+    cy.visit('https://sweetshop.netlify.app/login');
   });
 
   it('2. Login successfully', () => {
