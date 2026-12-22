@@ -38,7 +38,5 @@ describe('Checkout and Payment', () => {
         cy.get('.invalid-feedback').eq(9).contains('Credit card number is required').should('be.visible');
         cy.get('.invalid-feedback').eq(10).contains('Expiration date required').should('be.visible');
         cy.get('.invalid-feedback').eq(11).contains('Security code required').should('be.visible');
-
     });
-
 });
