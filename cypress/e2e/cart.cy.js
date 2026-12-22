@@ -10,8 +10,8 @@ describe('Cart Page', () => {
 
         cy.get('.nav-link').contains('Basket').click();
         cy.url().should('eq', 'https://sweetshop.netlify.app/basket');
-    
-        cy.get('#basketCount').should('have.text','4');
+
+        cy.get('#basketCount').should('have.text', '4');
 
         cy.get('.list-group-item').eq(0).contains('Swansea Mixture').should('be.visible');
         cy.get('.list-group-item').eq(1).contains('Sweet Whistle').should('be.visible');
@@ -42,13 +42,11 @@ describe('Cart Page', () => {
         cy.on('window:confirm', (text) => {
             expect(text).to.equal('Are you sure you want to empty your basket?');
             return true;
-          });
+        });
 
-          cy.get('#basketCount').should('have.text','0');
-          cy.get('.list-group-item').eq(0).contains('Total (GBP)').should('be.visible');
-          cy.get('.list-group-item').eq(0).contains('£0.00').should('be.visible');
+        cy.get('#basketCount').should('have.text', '0');
+        cy.get('.list-group-item').eq(0).contains('Total (GBP)').should('be.visible');
+        cy.get('.list-group-item').eq(0).contains('£0.00').should('be.visible');
 
     });
- 
-
 });
